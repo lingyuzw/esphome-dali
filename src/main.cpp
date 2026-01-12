@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "dali.h"
 
-#define DALI_TX_PIN 15
+#define DALI_TX_PIN 17
 #define DALI_RX_PIN 14
 
 
