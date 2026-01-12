@@ -23,7 +23,7 @@ This component implements a DALI master that can talk to devices on a DALI bus.
 At first, load the [external component](https://esphome.io/components/external_components/#external-components) from github:
 ```yaml
 external_components:
-  - source: github://jorticus/esphome-dali@master
+  - source: github://AGutkovich/esphome-dali@master
     components: [dali]
 ```
 
