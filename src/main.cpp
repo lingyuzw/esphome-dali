@@ -30,7 +30,7 @@ void loop() {
     static uint8_t device_count = 0;
 
 #if 1
-    //Serial.print("DALI: Query control gear presence: ");
+    Serial.print("DALI: Query control gear presence: ");
     if (!dali.bus_manager.isControlGearPresent()) {
         Serial.println("Control gear: not present");
         delay(5000);
