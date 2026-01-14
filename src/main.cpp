@@ -18,7 +18,7 @@ void setup() {
     Serial.begin(115200);
 
     delay(5000);
-    Serial.print("Setup is complete.-Dev ");
+    Serial.println("Setup is complete.");
 }
 
 //uint8_t daliAutoAssignShortAddresses(uint8_t assign = ASSIGN_ALL, bool reset = true);
