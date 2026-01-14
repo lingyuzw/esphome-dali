@@ -15,12 +15,10 @@ void setup() {
     pinMode(DALI_TX_PIN, OUTPUT);
     pinMode(DALI_RX_PIN, INPUT);
     digitalWrite(DALI_TX_PIN, LOW);
-    Serial.begin(9600);
-    //Serial.begin(115200);
+    Serial.begin(115200);
 
     delay(5000);
-    printf("Setup is complete.-Dev\r\n");
-    Serial.print("**********Setup is complete.-Dev ");
+    Serial.print("Setup is complete.-Dev ");
 }
 
 //uint8_t daliAutoAssignShortAddresses(uint8_t assign = ASSIGN_ALL, bool reset = true);
@@ -33,27 +31,22 @@ void loop() {
 
 #if 1
     Serial.print("DALI: Query control gear presence: ");
-    printf("DALI: Query control gear presence: -Dev\r\n");
     if (!dali.bus_manager.isControlGearPresent()) {
         Serial.println("Control gear: not present");
-        printf("Control gear: not present -Dev\r\n");
         delay(5000);
         return;
     } else {
-        //Serial.println("Control gear: present");
-        printf("Control gear: present -Dev\r\n");
+        Serial.println("Control gear: present");
     }
 
-    //Serial.print("DALI: Query short addr: ");
+    Serial.print("DALI: Query short addr: ");
     //if (dali.bus_manager.isMissingShortAddress()) {
     if (!has_assigned_address) {
         has_assigned_address = true;
-        //Serial.println("One or more devices are missing a short address");
-        printf("One or more devices are missing a short address -Dev\r\n");
+        Serial.println("One or more devices are missing a short address");
 
         delay(15000);
-        //Serial.println("Assigning addresses...");
-        printf("Assigning addresses... -Dev\r\n");
+        Serial.println("Assigning addresses...");
 
         device_count = dali.bus_manager.autoAssignShortAddresses(ASSIGN_ALL);
         //device_count = daliAutoAssignShortAddresses(ASSIGN_ALL, true);
@@ -63,11 +56,8 @@ void loop() {
 
             uint16_t tc_coolest = dali.color.queryParameter(addr, DaliColorParam::ColourTemperatureTcCoolest);
             uint16_t tc_warmest = dali.color.queryParameter(addr, DaliColorParam::ColourTemperatureTcWarmest);
-            //Serial.print("    Tc(c)="); Serial.println(tc_coolest);
-            //Serial.print("    Tc(w)="); Serial.println(tc_warmest);
-            printf("    Tc(c)= -Dev\r\n"); //printf(tc_coolest);
-            printf("    Tc(w)= -Dev\r\n"); //printf(tc_warmest);
-
+            Serial.print("    Tc(c)="); Serial.println(tc_coolest);
+            Serial.print("    Tc(w)="); Serial.println(tc_warmest);
         }
     } 
 
@@ -93,8 +83,7 @@ void loop() {
     uint8_t addr = 0;
 
     if (!dali.isDevicePresent(addr)) {
-        //Serial.println("DALI: Device not present!");
-        printf("DALI: Device not present! -Dev\r\n");
+        Serial.println("DALI: Device not present!");
         return;
     }
 
