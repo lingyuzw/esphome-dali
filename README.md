@@ -7,7 +7,7 @@ This component implements a DALI master that can talk to devices on a DALI bus.
 
 ## Supported Features:
 
-- Automatic device discovery & address assignment
+- Automatic device discovery & address assignment.
 - DALI dimmer support
   - brightness control
   - colour temperature control
